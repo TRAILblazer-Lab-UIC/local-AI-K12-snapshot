@@ -143,7 +143,10 @@
       .on("mousemove", (ev, d) => showTip(ev, `${esc(d[0])}<br><b>${fmt(d[1])}</b> sources`)).on("mouseleave", hideTip)
       .on("click", (ev, d) => onClick && onClick(d[0]));
     g.append("rect").attr("class", "bar-bg").attr("x", lw).attr("y", 0).attr("height", rh - 6).attr("width", W - lw - 46).attr("rx", 4).attr("opacity", 0.5);
-    g.append("text").attr("class", "lbl").attr("x", lw - 8).attr("y", rh / 2).attr("text-anchor", "end").text((d) => d[0].length > 34 ? d[0].slice(0, 33) + "…" : d[0]);
+    g.append("text").attr("class", "lbl").attr("x", lw - 8).attr("y", rh / 2).attr("text-anchor", "end").text((d) => d[0])
+      .each(function (d) { // shorten by measured width so labels never run past the left edge (full text in tooltip)
+        let s = d[0]; while (s.length > 4 && this.getComputedTextLength() > lw - 12) { s = s.slice(0, -1); this.textContent = s.trimEnd() + "…"; }
+      });
     g.append("rect").attr("x", lw).attr("y", 3).attr("height", rh - 12).attr("rx", 4).attr("width", (d) => Math.max(2, x(d[1]))).attr("fill", typeof color === "function" ? (d) => color(d[0]) : color);
     g.append("text").attr("x", (d) => lw + x(d[1]) + 6).attr("y", rh / 2).text((d) => fmt(d[1]));
   }
