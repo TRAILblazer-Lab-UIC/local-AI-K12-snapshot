@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-12 Local AI Explorer</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="viz-root">
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">◧</span>
+    <div>
+      <h1>K-12 Local AI Explorer</h1>
+      <p class="sub">US schools, districts &amp; state agencies using local, open-source, self-hosted AI</p>
+    </div>
+  </div>
+  <div class="top-controls">
+    <label>Wave <select id="waveSel" aria-label="Data wave"></select></label>
+    <button id="themeBtn" class="ghost" title="Toggle light/dark">◐</button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs" role="tablist">
+  <a href="#overview" data-view="overview">Overview</a>
+  <a href="#matrix" data-view="matrix">Tech × Use</a>
+  <a href="#flow" data-view="flow">Flow</a>
+  <a href="#compare" data-view="compare">Compare</a>
+  <a href="#map" data-view="map">Map</a>
+  <a href="#categories" data-view="categories">Categories</a>
+  <a href="#events" data-view="events">Events &amp; drivers</a>
+  <a href="#network" data-view="network">Tech network</a>
+  <a href="#timeline" data-view="timeline">Timeline</a>
+  <a href="#table" data-view="table">Data table</a>
+  <a href="#methods" data-view="methods">Methods</a>
+</nav>
+
+<section class="filters" id="filters" aria-label="Filters">
+  <input id="q" type="search" placeholder="Search titles, organizations, technologies, summaries…" aria-label="Search">
+  <select id="fLocal" aria-label="Local status"><option value="">All local statuses</option></select>
+  <select id="fState" aria-label="State"><option value="">All states</option></select>
+  <select id="fFunc" aria-label="Function category"><option value="">All tech functions</option></select>
+  <select id="fUse" aria-label="Use-case category"><option value="">All use cases</option></select>
+  <select id="fUser" aria-label="User category"><option value="">All users</option></select>
+  <select id="fLevel" aria-label="Entity level"><option value="">All entity levels</option></select>
+  <select id="fMot" aria-label="Motivation category"><option value="">All motivations</option></select>
+  <select id="fCata" aria-label="Triggering event type"><option value="">All triggering events</option></select>
+  <button id="clearBtn" class="ghost">Clear</button>
+  <span id="countBadge" class="badge"></span>
+</section>
+
+<main id="view" tabindex="-1"></main>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="close ghost" id="modalClose" aria-label="Close">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div id="tip" class="tip" hidden></div>
+
+<footer class="foot">
+  <span id="footMeta"></span> · Data: deterministic pipeline (Python) with logged, verified Claude inference ·
+  Category descriptions are model-written memos (Phase 3).
+</footer>
+
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/d3-sankey.min.js"></script>
+<script src="vendor/papaparse.min.js"></script>
+<script src="vendor/minisearch.min.js"></script>
+<script src="vendor/topojson-client.min.js"></script>
+<script src="vendor/marked.min.js"></script>
+<div id="gate" style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
+  background:var(--bg,#f6f7f9);font-family:system-ui,sans-serif">
+  <form id="gateForm" style="max-width:360px;width:90%;padding:28px;border-radius:12px;background:var(--card,#fff);
+    box-shadow:0 2px 16px rgba(0,0,0,.12)">
+    <h2 style="margin:0 0 6px;font-size:1.2rem">Local AI in US K-12 — research snapshot</h2>
+    <p style="margin:0 0 16px;font-size:.9rem;opacity:.75">Shared for review. Enter the passphrase you were given.</p>
+    <input id="gatePass" type="password" autocomplete="current-password" aria-label="Passphrase"
+      style="width:100%;box-sizing:border-box;padding:10px;font-size:1rem;border:1px solid #bbb;border-radius:8px">
+    <button type="submit" style="margin-top:12px;width:100%;padding:10px;font-size:1rem;border:0;border-radius:8px;
+      background:#2b5cab;color:#fff;cursor:pointer">Open</button>
+    <p id="gateMsg" role="status" style="min-height:1.2em;margin:10px 0 0;font-size:.85rem;color:#b3261e"></p>
+  </form>
+</div>
+<script src="js/gate.js"></script>
+</body>
+</html>
